@@ -3,8 +3,7 @@ name: Build Mini Kasir
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -12,15 +11,19 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Download Repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Compile C++
+      - name: Compile Program
+        shell: pwsh
         run: |
           g++ main.cpp -o MiniKasir.exe
+          if ($LASTEXITCODE -ne 0) {
+            exit 1
+          }
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Mini-Kasir-EXE
+          name: MiniKasir
           path: MiniKasir.exe
